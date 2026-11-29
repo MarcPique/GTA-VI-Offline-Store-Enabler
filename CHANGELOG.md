@@ -1,5 +1,12 @@
 # Changelog
 
+## En desarrollo
+
+- Investigación de integración con la tienda real, todavía sin función de
+  apertura ni cambio de precios dentro del juego.
+- Inspector local de ELF/metadatos de la copia del usuario, de solo lectura,
+  con seis tests sintéticos adicionales. No modifica el ELF v0.1.0 publicado.
+
 ## v0.1.0-alpha — 2026-11-29
 
 - Primer ELF real del catálogo independiente y diagnóstico para el perfil

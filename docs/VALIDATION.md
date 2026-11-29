@@ -1,5 +1,9 @@
 # Validación de la alpha
 
+Continuación del desarrollo: se añadieron seis tests sintéticos del inspector
+local de ELF, con 22 tests de host superados en total. Este inspector no añade
+apertura de tienda ni altera el comportamiento del ELF v0.1.0 publicado.
+
 ## Resultado local
 
 Host: Windows x64, LLVM clang 23.1.2 y SDK público PS5 v0.50.

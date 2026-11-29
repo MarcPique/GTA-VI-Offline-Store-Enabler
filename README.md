@@ -102,6 +102,10 @@ en el almacenamiento local del navegador; demo/configuración residen en la cons
 
 ## Diagnóstico, seguridad y desarrollo siguiente
 
+El objetivo de integración dentro del juego y el inspector privado preparado se
+documentan en [docs/GAME_INTEGRATION.md](docs/GAME_INTEGRATION.md). Para continuar
+se necesitan observaciones de consola o acceso local a la copia del usuario.
+
 Ver [docs/VALIDATION.md](docs/VALIDATION.md), [docs/DIAGNOSTICS.md](docs/DIAGNOSTICS.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 y [docs/RESEARCH.md](docs/RESEARCH.md). No hay escritura en procesos, ejecutables,
 archivos del juego ni partidas. Al salir se liberan los sockets; no hay parches

@@ -33,3 +33,19 @@
   durante una sobrescritura el INI podía verse vacío y se aceptaban defaults.
   Se corrigió exigiendo las cuatro claves en toda configuración leída y se
   añadieron casos de configuración vacía/parcial al test del núcleo.
+
+## Continuación: objetivo de integración en el juego
+
+- El usuario solicita abrir la tienda dentro de GTA VI y mostrar los packs a £0;
+  se mantiene el modo demo y la prohibición original de modificar licencias.
+- Se revisó una nueva base pública de natives del build objetivo. Sus referencias
+  a ofertas de tienda son probables y no prueban cómo abrir el menú de packs.
+  No se copió código ni tablas al proyecto. Referencia y commit en GAME_INTEGRATION.md.
+- Se preparó un inspector privado de ELF/metadatos de la copia local del usuario,
+  sin modificación, descifrado ni exportación de código. Sus tests son sintéticos.
+- Se solicitó el comportamiento exacto de Pausa → Tienda sin Internet y si existe
+  un volcado propio en este PC. Aún no hay un ELF que abra la tienda para anunciar
+  como listo. La v0.1.0 publicada sigue siendo el catálogo independiente.
+- Los seis tests sintéticos del inspector pasaron, y también los 16 tests
+  originales: 22 tests de host superados. La ambigüedad de codificación UTF-16
+  LE/BE se conserva explícitamente en el informe, sin adivinar direcciones.
