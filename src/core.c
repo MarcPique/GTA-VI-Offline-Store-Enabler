@@ -81,6 +81,7 @@ int config_parse(const char *text, Config *config) {
         }
         line=next;
     }
+    if (seen != 15) return -1;
     *config=c; return 0;
 }
 int config_save(const char *path, const Config *config) {

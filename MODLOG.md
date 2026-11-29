@@ -29,3 +29,7 @@
   originales MIT y fuentes completas del SDK incluidas en el ZIP de distribución.
 - Siguiente evidencia necesaria: prueba de carga, API de proceso/sandbox y logs
   físicos. No se ha implementado la tienda original ni activación de artículos.
+- El primer CI Linux con ASan/UBSan encontró una carrera en el test de recarga:
+  durante una sobrescritura el INI podía verse vacío y se aceptaban defaults.
+  Se corrigió exigiendo las cuatro claves en toda configuración leída y se
+  añadieron casos de configuración vacía/parcial al test del núcleo.

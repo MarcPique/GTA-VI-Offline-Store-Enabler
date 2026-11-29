@@ -35,7 +35,7 @@ int main(void) {
     parse_tests(); Config c;
     assert(!config_parse("enabled=1\ndemo=0\nallow_lan=0\nport=48000\n",&c));
     assert(c.enabled && !c.demo && !c.allow_lan && c.port==48000);
-    const char *bad[]={"enabled=2","demo=-1","port=0","port=65536","port=99999999999999999999999","port=47996garbage","demo=1\ndemo=0","unknown=1","demo=","[section]","enabled=1x"};
+    const char *bad[]={"", "# empty configuration", "demo=1", "enabled=2","demo=-1","port=0","port=65536","port=99999999999999999999999","port=47996garbage","demo=1\ndemo=0","unknown=1","demo=","[section]","enabled=1x"};
     for (size_t i=0;i<sizeof bad/sizeof *bad;i++) assert(config_parse(bad[i],&c));
     assert(version_allowed(TARGET_TITLE,TARGET_VERSION));
     assert(!version_allowed(TARGET_TITLE,"01.002.002"));

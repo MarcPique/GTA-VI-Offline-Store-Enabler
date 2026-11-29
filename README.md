@@ -87,7 +87,8 @@ Los diagnósticos del host se identifican expresamente como vista previa.
 ## Configurar y ampliar
 
 `config.ini`: `enabled=0|1`, `demo=0|1`, `allow_lan=0|1`, `port=1024..65535`.
-Los nombres desconocidos, valores inválidos y claves duplicadas detienen el servicio.
+Las cuatro claves son obligatorias. Los archivos incompletos, nombres desconocidos,
+valores inválidos y claves duplicadas detienen el servicio.
 El cambio de puerto/interfaz exige reiniciar; demo se recarga en ejecución.
 El puerto local `47995` está reservado para la protección de instancia, incluso si
 se cambia el puerto HTTP.
@@ -101,7 +102,7 @@ en el almacenamiento local del navegador; demo/configuración residen en la cons
 
 ## Diagnóstico, seguridad y desarrollo siguiente
 
-Ver [docs/DIAGNOSTICS.md](docs/DIAGNOSTICS.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+Ver [docs/VALIDATION.md](docs/VALIDATION.md), [docs/DIAGNOSTICS.md](docs/DIAGNOSTICS.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 y [docs/RESEARCH.md](docs/RESEARCH.md). No hay escritura en procesos, ejecutables,
 archivos del juego ni partidas. Al salir se liberan los sockets; no hay parches
 que restaurar. El runtime estándar del SDK sí realiza su inicialización habitual
