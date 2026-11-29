@@ -1,0 +1,9 @@
+/build/
+/dist/
+__pycache__/
+*.pyc
+payload.log*
+STOP
+DISABLE
+*.tmp
+third_party/sdk-source.tar.gz

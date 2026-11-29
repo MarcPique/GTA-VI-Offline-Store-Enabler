@@ -1,0 +1,37 @@
+name: Build and verify alpha
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install public toolchain
+        run: sudo apt-get update && sudo apt-get install -y clang-18 lld-18 python3
+      - name: Build host with memory and undefined behavior checks
+        run: python3 tools/build.py --target host --cc clang-18 --sanitize
+      - name: Automated tests
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 -m unittest discover -s tests -v 2>&1 | tee build/test-results.txt
+      - name: Fetch pinned SDK and corresponding source
+        run: python3 tools/fetch_sdk.py
+      - name: Cross compile PS5 ELF
+        run: python3 tools/build.py --sdk build/sdk/ps5-payload-sdk --cc clang-18 --ld ld.lld-18
+      - name: Verify and package
+        run: |
+          python3 tools/verify_elf.py build/GTA-VI-Offline-Store-01.002.001.elf > build/elf-report.json
+          python3 tools/package.py
+          python3 tools/audit.py
+      - name: Upload alpha artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: GTA-VI-Offline-Store-01.002.001
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 30

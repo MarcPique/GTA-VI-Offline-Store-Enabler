@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTA VI · Catálogo offline</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101821;color:#edf3f5}*{box-sizing:border-box}body{margin:0}header{padding:48px max(24px,calc((100vw - 1160px)/2));background:linear-gradient(125deg,#183a43,#23203b);border-bottom:1px solid #3c4a53}.eyebrow{font-size:12px;letter-spacing:3px;color:#81d9ce;font-weight:700}h1{font-size:clamp(32px,5vw,56px);letter-spacing:-2px;margin:14px 0}header p{color:#becbd4;max-width:760px;line-height:1.6}.badge{display:inline-block;border:1px solid #d3ad61;border-radius:30px;padding:7px 12px;color:#f7dba4;font-size:12px}main{max-width:1208px;margin:auto;padding:24px}.notice{border-left:3px solid #f0ba68;background:#252a2d;padding:16px 20px;color:#f5d4a2;line-height:1.6}.toolbar{display:flex;gap:12px;margin:26px 0;flex-wrap:wrap}input,select,button{font:inherit;border:1px solid #45525f;background:#17242e;color:#eff6f6;padding:12px;border-radius:6px}input{flex:1;min-width:220px}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #82dacb}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}.card{border:1px solid #34434d;border-radius:10px;padding:24px;background:#15232c;display:flex;flex-direction:column;gap:14px}.card h2{font-size:19px;margin:0;line-height:1.35}.label{font-size:11px;color:#8be1d2;text-transform:uppercase;letter-spacing:1.5px}.description{font-size:14px;line-height:1.6;color:#c1cdd4;flex:1}.price{font-size:24px;font-weight:700;color:#f6dab0}.muted{font-size:12px;color:#adbfc9;line-height:1.6}.access{border-top:1px solid #384650;padding-top:14px;font-size:12px;color:#c8d3dc}.status{margin:24px 0;border:1px solid #34434d;padding:18px;border-radius:6px}.status pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.6;color:#a6c8c6}footer{color:#8fa6b3;padding:32px 0;font-size:12px}#count{align-self:center;color:#b7c9cf;font-size:13px}#error{color:#ffd59d}.empty{padding:30px;color:#c4d1d8}a{color:#8be1d2}
+</style>
+<header><div class="eyebrow">GTA VI / OFFLINE STORE ENABLER</div><h1>Tu catálogo. Sin conexión.</h1><p>Consulta referencias de packs, vehículos y extras desde tu red local. Alpha 0.1.0 · objetivo PPSA38500 / 01.002.001.</p><span class="badge" id="mode">Cargando estado…</span></header>
+<main>
+<div class="notice">Esta alpha muestra un catálogo de referencia. No activa contenido, no comprueba compras y no se integra en el menú de pausa. Los precios £0 son una demostración; no son ofertas ni derechos de acceso.</div>
+<div class="toolbar"><input id="search" type="search" placeholder="Buscar un pack o artículo…" aria-label="Buscar en el catálogo"><select id="category" aria-label="Filtrar categoría"><option value="">Todas las categorías</option><option value="pack">Packs</option><option value="vehicle">Vehículos</option><option value="weapon">Armas</option><option value="clothing">Ropa</option><option value="garage">Garajes</option><option value="benefit">Beneficios</option><option value="other">Otros</option></select><select id="origin" aria-label="Filtrar procedencia"><option value="">Todas las procedencias</option><option value="official">Oficial</option><option value="community">Comunidad</option></select><span id="count"></span></div>
+<p id="error" role="alert"></p><div id="grid" aria-live="polite"></div>
+<details class="status"><summary>Diagnóstico y límites de compatibilidad</summary><pre id="status">Pendiente…</pre><p class="muted">El estado del contenido instalado y sus licencias es desconocido. La lista oficial es una instantánea documentada, no una consulta en tiempo real a PSN o Rockstar. GTA+ requiere conexión y suscripción para reclamar beneficios según Rockstar.</p></details>
+<footer>Proyecto comunitario independiente, sin afiliación con Rockstar Games, Take-Two o Sony. No se cargan fuentes, imágenes ni servicios externos.</footer>
+</main>
+<script>
+'use strict';
+let catalog=[],demo=false;
+const el=id=>document.getElementById(id);
+const categories={pack:'Pack',vehicle:'Vehículo',weapon:'Arma',clothing:'Ropa',garage:'Garaje',benefit:'Beneficio',other:'Otro'};
+function node(tag,text,className){const n=document.createElement(tag);n.textContent=text;if(className)n.className=className;return n;}
+function render(){
+ const query=el('search').value.toLocaleLowerCase();
+ const items=catalog.filter(x=>(!el('category').value||x.category===el('category').value)&&(!el('origin').value||x.origin===el('origin').value)&&`${x.name} ${x.description||''}`.toLocaleLowerCase().includes(query));
+ el('grid').replaceChildren();el('count').textContent=`${items.length} artículos`;
+ for(const item of items){const card=node('article','','card');card.append(node('div',`${item.origin==='official'?'Referencia oficial':'Comunidad'} · ${categories[item.category]||'Otro'}`,'label'),node('h2',item.name),node('p',item.description||'Referencia de catálogo.','description'));
+  card.append(node('div',demo?'£0':'Precio no consultado','price'),node('div',demo?'DEMO · Sin compra ni activación':'No se muestran precios comerciales','muted'),node('div','Disponibilidad offline y titularidad: sin verificar.','access'));
+  if(item.origin==='community')card.append(node('div',`Metadatos gratuitos · ${item.license}. No instala recursos en el juego.`,'muted'));
+  el('grid').append(card);
+ }if(!items.length)el('grid').append(node('p','No hay artículos para estos filtros.','empty'));
+}
+async function update(){try{const [s,c]=await Promise.all([fetch('/api/status'),fetch('/api/catalog')]);if(!s.ok||!c.ok)throw Error('Catálogo o diagnóstico no disponible. Revisa los archivos locales y payload.log.');const status=await s.json(),data=await c.json();demo=status.demo;catalog=data.items;el('mode').textContent=demo?'MODO DEMOSTRACIÓN · £0':'CATÁLOGO DE REFERENCIA';el('status').textContent=JSON.stringify(status,null,2);el('error').textContent='';render();}catch(e){catalog=[];render();el('mode').textContent='SERVICIO NO DISPONIBLE';el('error').textContent=e.message;}}
+for(const id of ['search','category','origin'])el(id).addEventListener('input',()=>{try{localStorage.setItem('offline-store-filters',JSON.stringify({search:el('search').value,category:el('category').value,origin:el('origin').value}));}catch(_){}render();});
+try{const saved=JSON.parse(localStorage.getItem('offline-store-filters')||'{}');for(const id of ['search','category','origin'])if(typeof saved[id]==='string')el(id).value=saved[id];}catch(_){}
+update();setInterval(update,15000);
+</script>
+</html>

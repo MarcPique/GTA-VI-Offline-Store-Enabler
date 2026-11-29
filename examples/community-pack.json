@@ -1,0 +1,10 @@
+{
+  "id": "community-starter",
+  "name": "Community Starter · ejemplo gratuito",
+  "category": "pack",
+  "description": "Pack original de metadatos para demostrar la ampliación del catálogo. No contiene modelos, scripts, armas ni vehículos para el juego.",
+  "origin": "community",
+  "access": "reference_only",
+  "license": "MIT",
+  "source": "project:examples/community-pack.json"
+}

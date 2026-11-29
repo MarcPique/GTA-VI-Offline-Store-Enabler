@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "title_id": "PPSA38500",
+  "game_version": "01.002.001",
+  "snapshot_date": "2026-11-29",
+  "availability": "unknown",
+  "entitlements": "not_queried",
+  "items": [
+    {
+      "id": "vintage-vice-city",
+      "name": "Vintage Vice City Pack",
+      "category": "pack",
+      "description": "Pack de bonificación asociado a reservas y compras previas al 20 de noviembre de 2026. La elegibilidad local no se ha comprobado.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions"
+    },
+    {
+      "id": "ultimate-upgrade",
+      "name": "Ultimate Edition Upgrade",
+      "category": "pack",
+      "description": "Ampliación comercial de la edición estándar. Esta ficha no concede ni compra la ampliación.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions"
+    },
+    {
+      "id": "vintage-stanier",
+      "name": "1955 Vapid Stanier Sedan",
+      "category": "vehicle",
+      "description": "Vehículo de la bonificación Vintage Vice City; consulta las condiciones originales.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions"
+    },
+    {
+      "id": "vintage-garage",
+      "name": "Garaje Vintage Vice City",
+      "category": "garage",
+      "description": "Garaje asociado al vehículo del pack de reserva.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions"
+    },
+    {
+      "id": "vintage-style",
+      "name": "Ropa y peinados Vintage Vice City",
+      "category": "clothing",
+      "description": "Referencias de personalización retro del pack de reserva.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions"
+    },
+    {
+      "id": "vintage-pattern",
+      "name": "Patrón de arma Vintage Vice City",
+      "category": "weapon",
+      "description": "Acabado de arma asociado al pack de reserva.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions"
+    },
+    {
+      "id": "ultimate-cheetah",
+      "name": "1995 Grotti Cheetah",
+      "category": "vehicle",
+      "description": "Referencia de vehículo de Ultimate Edition.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://www.rockstargames.com/VI/editions"
+    },
+    {
+      "id": "ultimate-revolvers",
+      "name": "Hawk & Little Morgan Revolvers",
+      "category": "weapon",
+      "description": "Referencia de armamento de Ultimate Edition.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://www.rockstargames.com/VI/editions"
+    },
+    {
+      "id": "ultimate-weapon-variants",
+      "name": "Personalized Weapon Variants",
+      "category": "weapon",
+      "description": "Variantes de presentación del armamento de Ultimate Edition.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://www.rockstargames.com/VI/editions"
+    },
+    {
+      "id": "ultimate-vice-style",
+      "name": "Vice City Style",
+      "category": "clothing",
+      "description": "Opciones de estilo de Ultimate Edition.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://www.rockstargames.com/VI/editions"
+    },
+    {
+      "id": "ultimate-safehouse",
+      "name": "Jason’s Safehouse Vehicles",
+      "category": "vehicle",
+      "description": "Vehículos vinculados al refugio de Jason en Ultimate Edition.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://www.rockstargames.com/VI/editions"
+    },
+    {
+      "id": "ultimate-ganado",
+      "name": "Ganado Retro Build",
+      "category": "vehicle",
+      "description": "Referencia de vehículo de Ultimate Edition.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://www.rockstargames.com/VI/editions"
+    },
+    {
+      "id": "ultimate-rideout",
+      "name": "Rideout Customs Mod Shop",
+      "category": "other",
+      "description": "Referencia de establecimiento de Ultimate Edition.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://www.rockstargames.com/VI/editions"
+    },
+    {
+      "id": "ultimate-salon",
+      "name": "Sara’s Unisex Salon",
+      "category": "other",
+      "description": "Referencia de establecimiento de Ultimate Edition.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://www.rockstargames.com/VI/editions"
+    },
+    {
+      "id": "ultimate-squalo",
+      "name": "Shitzu Squalo",
+      "category": "vehicle",
+      "description": "Referencia de embarcación de Ultimate Edition.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://www.rockstargames.com/VI/editions"
+    },
+    {
+      "id": "ultimate-stock305",
+      "name": "Stock 305 Clothing Store",
+      "category": "clothing",
+      "description": "Referencia de tienda de ropa de Ultimate Edition.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://www.rockstargames.com/VI/editions"
+    },
+    {
+      "id": "ultimate-buggy",
+      "name": "1967 Vapid Dominator Buggy",
+      "category": "vehicle",
+      "description": "Referencia de vehículo de Ultimate Edition.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://www.rockstargames.com/VI/editions"
+    },
+    {
+      "id": "ultimate-tattoo",
+      "name": "Electric Fang Tattoo Parlor",
+      "category": "other",
+      "description": "Referencia de establecimiento de Ultimate Edition.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://www.rockstargames.com/VI/editions"
+    },
+    {
+      "id": "ultimate-willie",
+      "name": "One-Eyed Willie’s Mod Shop",
+      "category": "other",
+      "description": "Referencia de establecimiento de Ultimate Edition.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://www.rockstargames.com/VI/editions"
+    },
+    {
+      "id": "ultimate-goodtime",
+      "name": "Goodtime Gear",
+      "category": "clothing",
+      "description": "Referencia de equipamiento de Ultimate Edition.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://www.rockstargames.com/VI/editions"
+    },
+    {
+      "id": "ultimate-ptt",
+      "name": "PTT Youngin$ Illegal Goods Store",
+      "category": "other",
+      "description": "Nombre mostrado en la web de ediciones; soporte usa Compound. No se equiparan identificadores internos.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://www.rockstargames.com/VI/editions"
+    },
+    {
+      "id": "ultimate-classics",
+      "name": "Classic Car Collection",
+      "category": "vehicle",
+      "description": "Colección de vehículos de Ultimate Edition.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://www.rockstargames.com/VI/editions"
+    },
+    {
+      "id": "gta-plus-elegy",
+      "name": "1990 Annis Venturas BLVD Elegy",
+      "category": "vehicle",
+      "description": "Beneficio GTA+: vehículo reclamable a partir del capítulo 3. La reclamación exige los requisitos del servicio.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://www.rockstargames.com/VI/gta-plus"
+    },
+    {
+      "id": "gta-plus-garage",
+      "name": "Garaje GTA+ en Crosstown District",
+      "category": "garage",
+      "description": "Garaje asociado al beneficio de vehículo GTA+; no se concede acceso desde este catálogo.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://www.rockstargames.com/VI/gta-plus"
+    },
+    {
+      "id": "gta-plus-sales",
+      "name": "GTA+ · valor de venta de vehículos",
+      "category": "benefit",
+      "description": "La página oficial indica una mejora del 10 % sobre las ventas elegibles.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://www.rockstargames.com/VI/gta-plus"
+    },
+    {
+      "id": "gta-plus-transit",
+      "name": "GTA+ · ventajas de transporte",
+      "category": "benefit",
+      "description": "Referencias a servicios de transporte, alquiler y mantenimiento incluidos en GTA+.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://www.rockstargames.com/VI/gta-plus"
+    },
+    {
+      "id": "gta-plus-discounts",
+      "name": "GTA+ · descuentos en establecimientos",
+      "category": "benefit",
+      "description": "La página oficial indica un descuento del 10 % en negocios seleccionados. No es una oferta offline de este proyecto.",
+      "origin": "official",
+      "access": "reference_only",
+      "source": "https://www.rockstargames.com/VI/gta-plus"
+    },
+    {
+      "id": "community-starter",
+      "name": "Community Starter · ejemplo gratuito",
+      "category": "pack",
+      "description": "Pack original de metadatos para demostrar la ampliación del catálogo. No contiene modelos, scripts, armas ni vehículos para el juego.",
+      "origin": "community",
+      "access": "reference_only",
+      "license": "MIT",
+      "source": "project:examples/community-pack.json"
+    }
+  ]
+}
