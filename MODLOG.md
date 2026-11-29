@@ -49,3 +49,35 @@
 - Los seis tests sintéticos del inspector pasaron, y también los 16 tests
   originales: 22 tests de host superados. La ambigüedad de codificación UTF-16
   LE/BE se conserva explícitamente en el informe, sin adivinar direcciones.
+
+## Paquete local aportado por el usuario
+
+- Se localizó el PKG indicado por el usuario. Sus metadatos confirman PPSA38500 /
+  01.002.001. El bloqueo anterior por falta del ejecutable queda resuelto.
+- El lector público pkg-to-anyps5 v0.2.5 confirmó un PFS sin cifrar y obtuvo
+  tres ejecutables y cuatro archivos seleccionados para análisis privado.
+  No se modificó el paquete, no se descifró contenido y no se distribuyen copias.
+- El inspector preparado se ejecutó sobre el ELF real obtenido; la identidad
+  deriva de metadatos locales y aún no de una observación de consola.
+- Ghidra 12.2 importó el ELF a base cero. Se analizaron referencias y límites de
+  funciones de su tabla de unwind. Se distinguieron solicitudes de catálogo y
+  derechos de acceso; esto aún no identifica la apertura de la pantalla del juego.
+- Fuentes, huella del artefacto de análisis y límites en GAME_INTEGRATION.md.
+  El diario técnico detallado y toda descompilación quedan fuera del repositorio.
+
+## v0.1.1: diagnóstico específico de consola
+
+- El seguimiento estático llegó al objeto de catálogo y su inicialización desde
+  scripts, sin identificar todavía una entrada segura de apertura de Tienda.
+- Se implementó un ELF separado de solo lectura con comprobaciones de metadatos,
+  firmware y tres huellas de código antes de cada muestra. Los estados numéricos
+  se registran sin presentarlos como éxito ni derechos de contenido.
+- Las lecturas se dividen por página de 4 KiB; el objeto se comprueba antes y
+  después de leer. No se suspende el proceso ni se promete una lectura atómica.
+- El SHA-256 se contrastó con hashlib en 15 tamaños, incluidos límites de relleno
+  y un millón de bytes. Memoria sintética cubre versiones de perfil distintas,
+  errores de lectura, punteros inválidos, tabla distinta y objeto que cambia.
+- Pasaron los 24 tests en Windows. El ELF PS5 compila con warnings como errores
+  y pasa el verificador propio y LLVM. No se ha ejecutado todavía en consola.
+- Se verificaron de nuevo los tres hashes sobre el artefacto privado y la ausencia
+  de relocaciones dinámicas en esas regiones. Ningún archivo propietario se publica.

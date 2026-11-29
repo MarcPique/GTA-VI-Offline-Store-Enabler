@@ -48,13 +48,46 @@ conteos son coincidencias de codificación, que pueden solaparse: UTF-16 LE/BE
 puede producir candidatos separados por un byte en un área rodeada de ceros.
 El informe conserva esta ambigüedad en vez de elegir una dirección supuesta.
 
-## Datos pendientes para el siguiente paso
+## Paquete local identificado y análisis iniciado
 
-1. Qué ocurre en Pausa → Tienda sin Internet: error exacto, lista vacía o fichas
-   ya visibles. Esto permite distinguir el fallo de entrada de un fallo de carga.
-2. Ruta local del volcado propio, si existe; no subirlo a GitHub ni enviarlo como
-   adjunto. Si solo hay consola, usar primero el diagnóstico de la alpha y sus
-   logs para decidir una captura adicional concreta.
+El usuario indicó un paquete disponible en su PC. Se localizaron y leyeron sus
+metadatos sin alterar el original: confirman `PPSA38500`, `01.002.001` y el
+Content ID `EP1004-PPSA38500_00-GRANDTHEFTAUTO00`. Esto verifica la identidad de
+los metadatos del paquete local, no la versión ejecutada físicamente en consola.
+
+El contenedor FIH observado utiliza un PFS sin cifrar. Se usó la release oficial
+[pkg-to-anyps5 v0.2.5](https://github.com/awake-devel/pkg-to-anyps5/releases/tag/v0.2.5),
+verificada mediante su SHA-256, para obtener únicamente los ejecutables y cuatro
+archivos seleccionados para investigación. La herramienta rechaza PFS y segmentos
+SELF cifrados. No se descifró contenido ni se alteraron licencias. Todas las copias,
+archivos extraídos y salidas de ingeniería inversa permanecen en trabajo privado,
+fuera del repositorio y de los paquetes de distribución.
+
+El ELF desempaquetado de análisis mide 195 234 072 bytes y tiene SHA-256
+`b7127e0e71ee99ee9b12367d9bfb2e4f0d8b366d7d718b22eaddcf091dfea65a`.
+Esta huella corresponde al artefacto de análisis generado por la herramienta;
+no es la huella del PKG original ni una firma que identifique por sí sola un
+proceso en ejecución después de las relocaciones.
+
+Con Ghidra 12.2 y análisis estático dirigido se observó una ruta de solicitud
+de catálogo con respuestas de productos y una ruta separada de consulta de
+derechos. Es una pista del servicio de catálogo de plataforma; **todavía no se
+ha demostrado que sea un punto de entrada seguro de Pausa → Tienda**. No se ha
+inyectado código ni se ha llamado a esas funciones en una consola. No se publican
+los ejecutables ni las salidas de descompilación.
+
+Se siguieron referencias del propietario hasta una inicialización de catálogo
+desde el sistema de scripts. Esto no demuestra que dicha inicialización abra
+la pantalla: puede limitarse a preparar un servicio. Se identificaron tres
+campos de estado sin asignarles todavía significados de éxito o disponibilidad.
+
+El siguiente paso requiere relacionar esos estados con lo que aparece al entrar
+manualmente en Pausa → Tienda. Se ha preparado el
+[diagnóstico específico de consola](STORE_PROBE.md), que exige tres huellas de
+código antes de leer los campos. Su perfil contiene hashes y direcciones
+relativas derivadas del análisis, sin bytes propietarios. No invoca funciones
+del juego ni altera estados de sesión o derechos. Ya no falta localizar el
+paquete de esta compilación; falta esa observación física.
 
 El siguiente ELF que anuncie abrir la tienda deberá incluir una ruta derivada
 de evidencia de 01.002.001, comprobaciones previas del código, parada/restauración

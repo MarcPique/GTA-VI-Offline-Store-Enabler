@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.1.1-diagnostic — 2026-11-29
+
+- ELF separado que observa el estado del catálogo durante una prueba manual
+  de Pausa → Tienda. No abre la pantalla, no activa packs y no cambia precios.
+- Perfil derivado del ejecutable local 01.002.001: huellas SHA-256 sin código
+  propietario; guardas de firmware, metadatos, código, punteros y tipo del objeto.
+- Lecturas divididas por página, parada por marcador, límite de unos cuatro
+  minutos y registro acotado de valores de estado sin datos de cuenta.
+- Tests de memoria sintética y SHA-256 contrastado con Python hashlib.
+- Ejecución física en consola pendiente. La release v0.1.0-alpha no se modifica.
+
 ## En desarrollo
 
 - Investigación de integración con la tienda real, todavía sin función de

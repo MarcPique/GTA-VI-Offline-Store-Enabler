@@ -8,6 +8,11 @@ El nombre del proyecto describe su objetivo; esta primera alpha entrega la base
 funcional independiente que se pudo construir y verificar sin acceso a la consola
 ni a los archivos del juego. No hay offsets de GTA VI ni llamadas inventadas.
 
+**v0.1.1-diagnostic:** se ha identificado el PKG local y preparado un
+[ELF separado de observación del catálogo](docs/STORE_PROBE.md), ligado por
+huellas a esa compilación. Lee estados mientras entras manualmente en Tienda.
+No abre esa pantalla ni cambia sus precios; su ejecución en PS5 está pendiente.
+
 ## Qué incluye
 
 - Payload ELF real compilado con el SDK público v0.50, x86-64, ELF64 ET_DYN.

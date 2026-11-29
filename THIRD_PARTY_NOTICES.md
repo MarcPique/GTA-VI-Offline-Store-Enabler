@@ -1,6 +1,6 @@
 # Licencias y procedencia
 
-El código original en `src`, `include`, `tools`, `tests`, `web` y los metadatos
+El código original en `src`, `include`, `diagnostics`, `tools`, `tests`, `web` y los metadatos
 comunitarios de ejemplo se ofrecen bajo MIT. Autor del proyecto: MarcPique.
 Desarrollado con asistencia de Codex (GPT-6). No contiene recursos del juego.
 

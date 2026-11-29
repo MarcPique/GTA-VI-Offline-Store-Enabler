@@ -43,6 +43,8 @@ def main():
         run([a.cc, *flags, *SOURCES, '-o', target, *(['-lws2_32'] if os.name == 'nt' else [])])
         run([a.cc, *flags, 'src/json.c', 'src/core.c', 'tests/core_test.c', '-o',
              ROOT / 'build' / ('core-tests.exe' if os.name == 'nt' else 'core-tests')])
+        run([a.cc, *flags, '-Idiagnostics', 'diagnostics/probe_core.c', 'diagnostics/sha256.c',
+             'tests/probe_test.c', '-o', ROOT / 'build' / ('probe-tests.exe' if os.name == 'nt' else 'probe-tests')])
         return
     if not a.sdk:
         p.error('set PS5_PAYLOAD_SDK or pass --sdk')

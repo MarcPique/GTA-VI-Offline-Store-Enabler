@@ -1,0 +1,37 @@
+{
+  "profile_schema": 1,
+  "title_id": "PPSA38500",
+  "game_version": "01.002.001",
+  "firmware": "13.60",
+  "analysis_elf_sha256": "b7127e0e71ee99ee9b12367d9bfb2e4f0d8b366d7d718b22eaddcf091dfea65a",
+  "physical_ps5_verified": false,
+  "purpose": "read_only_catalog_state_observation",
+  "guards": [
+    {
+      "name": "store_script_initialization",
+      "rva": 113399104,
+      "size": 64,
+      "sha256": "6a569d0ca05f522660d4bf4536d6c5484787c13d45cf5f5fd50373f3202443e3"
+    },
+    {
+      "name": "catalog_route_identifier",
+      "rva": 140312608,
+      "size": 64,
+      "sha256": "761182bcf4f19b0823c0e456b3dd7ed7ecb78e65f49c0a86aa1ac7781817e53c"
+    },
+    {
+      "name": "catalog_state_predicate",
+      "rva": 140299296,
+      "size": 64,
+      "sha256": "d2adec39eda0ca89d12539c85ccaf1120b3132a969b188aec8181d2eab20b972"
+    }
+  ],
+  "layout": {
+    "catalog_rva": 239210520,
+    "binding_rva": 231561672,
+    "vtable_rva": 171546456,
+    "request_offset": 1880,
+    "secondary_offset": 1888,
+    "phase_offset": 1932
+  }
+}

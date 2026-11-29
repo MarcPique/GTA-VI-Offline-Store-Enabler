@@ -1,4 +1,4 @@
-name: Build and verify alpha
+name: Build and verify payloads
 on:
   push:
   pull_request:
@@ -23,10 +23,14 @@ jobs:
         run: python3 tools/fetch_sdk.py
       - name: Cross compile PS5 ELF
         run: python3 tools/build.py --sdk build/sdk/ps5-payload-sdk --cc clang-18 --ld ld.lld-18
+      - name: Cross compile separate read-only store probe
+        run: python3 tools/build_probe.py --sdk build/sdk/ps5-payload-sdk --cc clang-18 --ld ld.lld-18
       - name: Verify and package
         run: |
           python3 tools/verify_elf.py build/GTA-VI-Offline-Store-01.002.001.elf > build/elf-report.json
           python3 tools/package.py
+          python3 tools/verify_elf.py build/GTA-VI-Store-Probe-01.002.001.elf > build/probe-elf-report.json
+          python3 tools/package_probe.py
           python3 tools/audit.py
       - name: Upload alpha artifacts
         uses: actions/upload-artifact@v4

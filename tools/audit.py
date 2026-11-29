@@ -23,7 +23,7 @@ def main():
         assert path.suffix.lower() not in PROPRIETARY_EXTENSIONS,name
         assert path.name != '.env',name
         assert not any(pattern.search(path.read_bytes()) for pattern in PATTERNS),f'possible secret: {name}'
-    for archive in (ROOT/'dist').glob('*.zip'):
+    for archive in (ROOT/'dist').rglob('*.zip'):
         with zipfile.ZipFile(archive) as z:
             manifest=json.loads(z.read('INTEGRITY.json'))
             assert set(z.namelist())==set(manifest)|{'INTEGRITY.json'}

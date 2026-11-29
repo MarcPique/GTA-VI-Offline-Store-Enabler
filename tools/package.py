@@ -18,7 +18,7 @@ def main():
     dist = ROOT/'dist'; dist.mkdir(exist_ok=True)
     shutil.copy2(elf,dist/elf.name)
     files = {}
-    for directory in ['src','include','web','tools','tests','docs','examples','.github','licenses']:
+    for directory in ['src','include','web','tools','tests','docs','examples','.github','licenses','diagnostics']:
         for path in (ROOT/directory).rglob('*'):
             if path.is_file() and '__pycache__' not in path.parts and path.suffix != '.pyc':
                 files[path.relative_to(ROOT).as_posix()] = path.read_bytes()

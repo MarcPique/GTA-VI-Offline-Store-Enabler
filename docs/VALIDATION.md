@@ -1,5 +1,24 @@
 # Validación de la alpha
 
+## Diagnóstico separado v0.1.1
+
+El diagnóstico descrito en [STORE_PROBE.md](STORE_PROBE.md) tiene un núcleo
+independiente probado con memoria sintética. Los 24 tests de host pasan en
+Windows: los 22 anteriores y dos suites nuevas, que incluyen 15 comparaciones
+SHA-256 con hashlib y los casos de memoria indicados en sus fuentes.
+
+El ELF de diagnóstico compila con LLVM 23.1.2 y el SDK público v0.50. Tanto el
+verificador del proyecto como `llvm-readobj` confirman formato, segmentos,
+alineación y dependencias previstas. Las tres regiones del perfil se revisaron
+sobre el ELF privado y no contienen destinos de relocación dinámica. No se
+incluyen bytes del juego en tests ni distribución. La correspondencia entre
+esos estados y la pantalla de Tienda sigue pendiente de una prueba en consola.
+
+El paquete separado incluye `verification/probe-build-info.json`,
+`verification/probe-elf-report.json` y `verification/test-results.txt`.
+
+## Continuación anterior
+
 Continuación del desarrollo: se añadieron seis tests sintéticos del inspector
 local de ELF, con 22 tests de host superados en total. Este inspector no añade
 apertura de tienda ni altera el comportamiento del ELF v0.1.0 publicado.
